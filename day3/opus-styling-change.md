@@ -45,9 +45,21 @@ clearly-named, disposable tenant.
 
 ## Before / after
 
-| Field | Before | After |
-|---|---|---|
+| Field          | Before | After     |
+| -------------- | ------ | --------- |
 | `primaryColor` | `null` | `#4F46E5` |
+
+## Additional tool coverage
+
+Beyond the styling flow above, also exercised on the same tenant/chatbot:
+
+- **`get_chatbot_stats`** — returned tenant-wide aggregate stats only (1 total
+  chatbot, 1 active, 0 inactive); confirmed there's no per-chatbot scoping on this
+  tool, which is a real limitation worth noting for the extension spec.
+- **`upload_media`** — uploaded a small test PNG to the tenant's media library
+  (id `082d4d18-0f97-47e1-8d19-9baf0832ef82`). Media uploads land at the tenant
+  level, not attached to a specific chatbot, until separately staged into a
+  chatbot's style/config.
 
 ## Safety practices followed
 
